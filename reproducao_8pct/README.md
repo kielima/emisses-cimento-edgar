@@ -2,7 +2,7 @@
 
 Esta pasta refaz, com as bases oficiais do EDGAR 2025, as duas participações do cimento nas emissões globais citadas na dissertação (seção 2.1). O resultado está em [`participacao_cimento.csv`](participacao_cimento.csv), e o script que o gera é [`reproduzir_participacao_cimento.py`](reproduzir_participacao_cimento.py).
 
-**Resumo:** os 2,75% saem direto do EDGAR. Os 8% de Lehne e Preston (2018) **não saem direto do EDGAR**: a base só separa a calcinação do cimento, e o combustível dos fornos fica junto com o da indústria inteira. Para chegar perto dos 8% é preciso uma premissa sobre o peso do combustível. Com a de Lehne e Preston, o total fica em cerca de 7,5%; com a do IPCC, em cerca de 6,3%. Nenhuma das duas bate exatamente 8%.
+**Resumo:** os 2,75% saem direto do EDGAR. Os 8% de Lehne e Preston (2018) **não saem direto do EDGAR**: a base só separa a calcinação do cimento, e o combustível dos fornos fica junto com o da indústria inteira. Para chegar perto dos 8% é preciso uma premissa sobre o peso do combustível. Com a premissa do slide 13 da qualificação (60% calcinação e 40% combustão, Marceau; Nisbet; VanGeem, 2006), o total de 2015 fica em cerca de 6,3%. Com a de Olivier et al. (2016), em que a combustão é igual à calcinação, fica em cerca de 7,5%. Nenhuma das duas bate exatamente 8%.
 
 ## Bases usadas (JRC, Comissão Europeia, CC BY 4.0)
 
@@ -24,11 +24,11 @@ O script soma, em cada ano, as linhas do código IPCC 2006 **2.A.1 (Cement produ
 
 ## Resultados
 
-| Ano | Calcinação 2.A.1 (Gt) | % de todos os gases | % do CO₂ fóssil | Com calcinação = 50% do setor | Com 60/40 do IPCC |
+| Ano | Calcinação 2.A.1 (Gt) | % de todos os gases | % do CO₂ fóssil | Com 60/40 (slide, PCA 2006) | Com 50/50 (Olivier et al., 2016) |
 |---|---|---|---|---|---|
-| 2015 | 1,368 | 2,82% (de 48,45 Gt) | 3,77% (de 36,29 Gt) | **7,5%** | 6,3% |
-| 2016 | 1,425 | 2,93% (de 48,66 Gt) | 3,92% (de 36,39 Gt) | 7,8% | 6,5% |
-| 2024 | 1,465 | **2,75%** (de 53,21 Gt) | 3,70% (de 39,63 Gt) | 7,4% | 6,2% |
+| 2015 | 1,368 | 2,82% (de 48,45 Gt) | 3,77% (de 36,29 Gt) | 6,3% | **7,5%** |
+| 2016 | 1,425 | 2,93% (de 48,66 Gt) | 3,92% (de 36,39 Gt) | 6,5% | 7,8% |
+| 2024 | 1,465 | **2,75%** (de 53,21 Gt) | 3,70% (de 39,63 Gt) | 6,1% | 7,4% |
 
 Nas duas bases, a calcinação do cimento tem o mesmo valor (só há CO₂ nesse código).
 
@@ -40,10 +40,10 @@ Arquivo: [`tabela_cruzada.csv`](tabela_cruzada.csv). O numerador é só a calcin
 |---|---|---|---|---|---|
 | Só calcinação | Todos os GEE (CO₂eq) | 2,82% | 2,93% | **2,75%** | direto da base |
 | Só calcinação | Só CO₂ fóssil | 3,77% | 3,92% | 3,70% | direto da base |
-| Calcinação + energia (calcinação = 50%, Lehne e Preston) | Todos os GEE (CO₂eq) | 5,65% | 5,86% | 5,51% | depende de premissa |
-| Calcinação + energia (calcinação = 50%, Lehne e Preston) | Só CO₂ fóssil | **7,54%** | 7,83% | 7,39% | depende de premissa |
-| Calcinação + energia (60/40, IPCC) | Todos os GEE (CO₂eq) | 4,71% | 4,88% | 4,59% | depende de premissa |
-| Calcinação + energia (60/40, IPCC) | Só CO₂ fóssil | 6,28% | 6,53% | 6,16% | depende de premissa |
+| Calcinação + energia, 60/40 (slide 13, PCA 2006) — **premissa principal** | Todos os GEE (CO₂eq) | 4,69% | 4,86% | 4,57% | depende de premissa |
+| Calcinação + energia, 60/40 (slide 13, PCA 2006) — **premissa principal** | Só CO₂ fóssil | 6,26% | 6,50% | 6,14% | depende de premissa |
+| Calcinação + energia, 50/50 (Olivier et al., 2016) — comparação | Todos os GEE (CO₂eq) | 5,65% | 5,86% | 5,51% | depende de premissa |
+| Calcinação + energia, 50/50 (Olivier et al., 2016) — comparação | Só CO₂ fóssil | **7,54%** | 7,83% | 7,39% | depende de premissa |
 
 Só as duas primeiras linhas saem direto do EDGAR. Nas outras, a energia é estimada dividindo a calcinação pela fração que ela representa no setor, porque o EDGAR não separa o combustível do cimento do resto da indústria (código 1.A.2).
 
@@ -52,11 +52,20 @@ Só as duas primeiras linhas saem direto do EDGAR. Nas outras, a energia é esti
 - **2,75% (dissertação, 2024):** só o CO₂ da calcinação, dividido pelo total de **todos os gases** em CO₂eq. Sai direto do EDGAR: 1,465 / 53,21 Gt.
 - **~8% (Lehne; Preston, 2018, p. 1):** calcinação **mais** a queima de combustível nos fornos, dividida só pelo **CO₂**. Os autores usam dados EDGAR de 2015 (Olivier et al., 2016), uma versão anterior da base.
 
+## De onde saem os 8%: a cadeia de citação
+
+1. **Lehne e Preston (2018), *Making Concrete Change*, Chatham House, p. 1 (página 16 do PDF):** «contributing around 8 per cent of annual global CO2 emissions», com a nota 13, que cita Olivier et al. (2016). Na p. 3 (página 18 do PDF), os «more than 50 per cent» da calcinação e os «a further 40 per cent» do combustível citam outra fonte, Imbabi, Carrigan e McKenna (2012) (notas 26 e 27). Os autores não publicam conta própria para os 8%.
+2. **Olivier, Janssens-Maenhout, Muntean e Peters (2016), *Trends in global CO2 emissions: 2016 Report*, PBL/JRC (PBL 2315, JRC 103428), anexo A2.2, p. 64–65 (páginas 66–67 do PDF):** a calcinação do cimento contribui com «about 4.0% of the total global emissions in 2015», e «Fuel combustion emissions of CO2 related to cement production are of approximately the same level, so, in total, cement production accounts for roughly 8% of global CO2 emissions». O relatório usa o EDGAR 4.3.2. O denominador é o CO₂ global do combustível fóssil e do cimento, 36,2 Gt em 2015 (p. 12), sem uso da terra e sem os outros gases. PDF: https://www.pbl.nl/sites/default/files/downloads/pbl-2016-trends-in-global-co2-emisions-2016-report-2315_4.pdf
+
+**Conclusão:** os 8% são **4,0% (calcinação, medida no EDGAR 4.3.2) × 2**. Isso parte da premissa de que o combustível dos fornos emite «aproximadamente o mesmo» que a calcinação, ou seja, calcinação = 50% do setor. O dobro é uma estimativa do relatório e não é publicado como valor separado. O relatório fala em «fuel combustion» e não diz se inclui a eletricidade comprada.
+
+Na base atual (EDGAR 2025) a calcinação de 2015 caiu para 3,77%, porque o JRC revisou os fatores de clínquer depois de 2016. Com a mesma premissa, o total fica em 7,5%, e é por isso que hoje o número não fecha exatamente em 8%.
+
 ## Por que é preciso uma premissa
 
 O EDGAR registra a combustão da indústria no código 1.A.2, para toda a manufatura junta (6,27 Gt de CO₂ em 2015). O combustível do cimento não aparece separado. Por isso o total do setor sai da calcinação dividida pela fração que ela representa:
 
-- **Premissa de Lehne e Preston (2018, p. 3):** a calcinação é «mais de 50%» das emissões do setor e o combustível, «mais 40%». Com 50%: 3,77% / 0,5 ≈ **7,5%** em 2015.
-- **Premissa do IPCC (cerca de 60% de processo e 40% de combustível):** 3,77% / 0,6 ≈ **6,3%** em 2015.
+- **Premissa principal, do slide 13 da apresentação da qualificação** (kielima.com/ppt/dissertacao, «Processo de fabricação do Cimento Portland», rodapé «MARCEAU; NISBET; VANGEEM — PCA SN2095b, 2006 · ABCP — Roadmap Net Zero, 2025»): no forno, 553 kg de CO₂ da descarbonatação e 365 kg da combustão por tonelada de cimento, ou seja, a calcinação é 553/918 = 60,2% e a combustão 39,8%. Com essa fração: 3,77% / 0,602 ≈ **6,3%** em 2015. Os números do slide não foram conferidos agora nos PDFs da PCA nem da ABCP.
+- **Comparação, Olivier et al. (2016, p. 64–65):** a combustão é «approximately the same level» da calcinação (50/50): 3,77% / 0,5 ≈ **7,5%** em 2015. É a premissa por trás dos 8% de Lehne e Preston (2018), que também escrevem «more than 50 per cent» e «a further 40 per cent» (p. 3, citando Imbabi; Carrigan; McKenna, 2012).
 
-A diferença entre 7,5% e os 8% publicados pode vir da versão mais antiga da base usada por Lehne e Preston e de a calcinação ser «mais de» metade, e não exatamente metade. Isso não foi verificado.
+A diferença entre 7,5% e os 8% publicados vem da versão da base: Olivier et al. (2016) mediram 4,0% com o EDGAR 4.3.2, e a calcinação de 2015 no EDGAR 2025 dá 3,77% (ver a cadeia de citação acima).
