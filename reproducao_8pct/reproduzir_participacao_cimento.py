@@ -20,8 +20,10 @@ import pandas as pd
 ANOS = [2015, 2016, 2024]  # 2024 é o último ano das duas bases
 PREMISSAS = [  # fração da calcinação no total do setor (calcinação + energia dos fornos)
     ('so_calcinacao', None, 'direto da base'),
-    ('calcinacao_mais_energia_LehnePreston_50pct', 0.5, 'depende de premissa (Lehne; Preston, 2018, p. 3)'),
-    ('calcinacao_mais_energia_IPCC_60_40', 0.6, 'depende de premissa (IPCC, cerca de 60% processo / 40% combustível)'),
+    # premissa principal: a do slide 13 da qualificação (553 kg descarbonatação + 365 kg combustão = 60/40)
+    ('calcinacao_mais_energia_60_40_slide_PCA2006', 553 / 918, 'depende de premissa (Marceau; Nisbet; VanGeem, 2006, PCA SN2095b; slide 13 da qualificação)'),
+    # comparação: a de Olivier et al. (2016, p. 64-65), repetida por Lehne e Preston (2018)
+    ('calcinacao_mais_energia_50_50_Olivier2016', 0.5, 'depende de premissa (Olivier et al., 2016, p. 64-65: combustão ≈ calcinação)'),
 ]
 CIMENTO = '2.A.1'          # IPCC 2006: Cement production (só a calcinação)
 INDUSTRIA_COMB = '1.A.2'   # combustão na indústria inteira (o EDGAR não separa o cimento)
@@ -55,8 +57,8 @@ def main(ar5, co2):
             'cimento_2A1_CO2_Gt': round(cim_co2, 3),
             'total_CO2_fossil_Gt': round(tot_co2, 2),
             'pct_calcinacao_sobre_CO2': round(100 * calc_co2, 2),
-            'premissa_calcinacao_50pct_setor_pct_CO2': round(100 * calc_co2 / 0.5, 1),
-            'premissa_IPCC_60_40_pct_CO2': round(100 * calc_co2 / 0.6, 1),
+            'premissa_60_40_slide_pct_CO2': round(100 * calc_co2 / (553 / 918), 1),
+            'premissa_50_50_Olivier2016_pct_CO2': round(100 * calc_co2 / 0.5, 1),
             'combustao_industria_toda_1A2_CO2_Gt': round(ind_comb, 2),
         })
     cruz = []

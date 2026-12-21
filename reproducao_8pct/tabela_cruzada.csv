@@ -1,19 +1,19 @@
 ano,numerador,denominador,numerador_Gt,denominador_Gt,pct,origem
 2015,so_calcinacao,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,1.368,48.45,2.82,direto da base
 2015,so_calcinacao,so_CO2_fossil_sem_LULUCF,1.368,36.29,3.77,direto da base
-2015,calcinacao_mais_energia_LehnePreston_50pct,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.736,48.45,5.65,"depende de premissa (Lehne; Preston, 2018, p. 3)"
-2015,calcinacao_mais_energia_LehnePreston_50pct,so_CO2_fossil_sem_LULUCF,2.736,36.29,7.54,"depende de premissa (Lehne; Preston, 2018, p. 3)"
-2015,calcinacao_mais_energia_IPCC_60_40,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.28,48.45,4.71,"depende de premissa (IPCC, cerca de 60% processo / 40% combustível)"
-2015,calcinacao_mais_energia_IPCC_60_40,so_CO2_fossil_sem_LULUCF,2.28,36.29,6.28,"depende de premissa (IPCC, cerca de 60% processo / 40% combustível)"
+2015,calcinacao_mais_energia_60_40_slide_PCA2006,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.271,48.45,4.69,"depende de premissa (Marceau; Nisbet; VanGeem, 2006, PCA SN2095b; slide 13 da qualificação)"
+2015,calcinacao_mais_energia_60_40_slide_PCA2006,so_CO2_fossil_sem_LULUCF,2.271,36.29,6.26,"depende de premissa (Marceau; Nisbet; VanGeem, 2006, PCA SN2095b; slide 13 da qualificação)"
+2015,calcinacao_mais_energia_50_50_Olivier2016,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.736,48.45,5.65,"depende de premissa (Olivier et al., 2016, p. 64-65: combustão ≈ calcinação)"
+2015,calcinacao_mais_energia_50_50_Olivier2016,so_CO2_fossil_sem_LULUCF,2.736,36.29,7.54,"depende de premissa (Olivier et al., 2016, p. 64-65: combustão ≈ calcinação)"
 2016,so_calcinacao,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,1.425,48.66,2.93,direto da base
 2016,so_calcinacao,so_CO2_fossil_sem_LULUCF,1.425,36.39,3.92,direto da base
-2016,calcinacao_mais_energia_LehnePreston_50pct,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.85,48.66,5.86,"depende de premissa (Lehne; Preston, 2018, p. 3)"
-2016,calcinacao_mais_energia_LehnePreston_50pct,so_CO2_fossil_sem_LULUCF,2.85,36.39,7.83,"depende de premissa (Lehne; Preston, 2018, p. 3)"
-2016,calcinacao_mais_energia_IPCC_60_40,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.375,48.66,4.88,"depende de premissa (IPCC, cerca de 60% processo / 40% combustível)"
-2016,calcinacao_mais_energia_IPCC_60_40,so_CO2_fossil_sem_LULUCF,2.375,36.39,6.53,"depende de premissa (IPCC, cerca de 60% processo / 40% combustível)"
+2016,calcinacao_mais_energia_60_40_slide_PCA2006,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.366,48.66,4.86,"depende de premissa (Marceau; Nisbet; VanGeem, 2006, PCA SN2095b; slide 13 da qualificação)"
+2016,calcinacao_mais_energia_60_40_slide_PCA2006,so_CO2_fossil_sem_LULUCF,2.366,36.39,6.5,"depende de premissa (Marceau; Nisbet; VanGeem, 2006, PCA SN2095b; slide 13 da qualificação)"
+2016,calcinacao_mais_energia_50_50_Olivier2016,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.85,48.66,5.86,"depende de premissa (Olivier et al., 2016, p. 64-65: combustão ≈ calcinação)"
+2016,calcinacao_mais_energia_50_50_Olivier2016,so_CO2_fossil_sem_LULUCF,2.85,36.39,7.83,"depende de premissa (Olivier et al., 2016, p. 64-65: combustão ≈ calcinação)"
 2024,so_calcinacao,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,1.465,53.21,2.75,direto da base
 2024,so_calcinacao,so_CO2_fossil_sem_LULUCF,1.465,39.63,3.7,direto da base
-2024,calcinacao_mais_energia_LehnePreston_50pct,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.93,53.21,5.51,"depende de premissa (Lehne; Preston, 2018, p. 3)"
-2024,calcinacao_mais_energia_LehnePreston_50pct,so_CO2_fossil_sem_LULUCF,2.93,39.63,7.39,"depende de premissa (Lehne; Preston, 2018, p. 3)"
-2024,calcinacao_mais_energia_IPCC_60_40,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.442,53.21,4.59,"depende de premissa (IPCC, cerca de 60% processo / 40% combustível)"
-2024,calcinacao_mais_energia_IPCC_60_40,so_CO2_fossil_sem_LULUCF,2.442,39.63,6.16,"depende de premissa (IPCC, cerca de 60% processo / 40% combustível)"
+2024,calcinacao_mais_energia_60_40_slide_PCA2006,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.432,53.21,4.57,"depende de premissa (Marceau; Nisbet; VanGeem, 2006, PCA SN2095b; slide 13 da qualificação)"
+2024,calcinacao_mais_energia_60_40_slide_PCA2006,so_CO2_fossil_sem_LULUCF,2.432,39.63,6.14,"depende de premissa (Marceau; Nisbet; VanGeem, 2006, PCA SN2095b; slide 13 da qualificação)"
+2024,calcinacao_mais_energia_50_50_Olivier2016,todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF,2.93,53.21,5.51,"depende de premissa (Olivier et al., 2016, p. 64-65: combustão ≈ calcinação)"
+2024,calcinacao_mais_energia_50_50_Olivier2016,so_CO2_fossil_sem_LULUCF,2.93,39.63,7.39,"depende de premissa (Olivier et al., 2016, p. 64-65: combustão ≈ calcinação)"
