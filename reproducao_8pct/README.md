@@ -32,6 +32,21 @@ O script soma, em cada ano, as linhas do código IPCC 2006 **2.A.1 (Cement produ
 
 Nas duas bases, a calcinação do cimento tem o mesmo valor (só há CO₂ nesse código).
 
+## Tabela cruzada: todas as combinações
+
+Arquivo: [`tabela_cruzada.csv`](tabela_cruzada.csv). O numerador é só a calcinação (2.A.1) ou a calcinação mais a energia dos fornos; o denominador é o total de todos os gases ou só o CO₂ fóssil. Os dois denominadores excluem o uso da terra (LULUCF). Os gases são somados em CO₂eq com o GWP de 100 anos do AR5 do IPCC. 2024 é o último ano das duas bases.
+
+| Numerador | Denominador | 2015 | 2016 | 2024 | Origem |
+|---|---|---|---|---|---|
+| Só calcinação | Todos os GEE (CO₂eq) | 2,82% | 2,93% | **2,75%** | direto da base |
+| Só calcinação | Só CO₂ fóssil | 3,77% | 3,92% | 3,70% | direto da base |
+| Calcinação + energia (calcinação = 50%, Lehne e Preston) | Todos os GEE (CO₂eq) | 5,65% | 5,86% | 5,51% | depende de premissa |
+| Calcinação + energia (calcinação = 50%, Lehne e Preston) | Só CO₂ fóssil | **7,54%** | 7,83% | 7,39% | depende de premissa |
+| Calcinação + energia (60/40, IPCC) | Todos os GEE (CO₂eq) | 4,71% | 4,88% | 4,59% | depende de premissa |
+| Calcinação + energia (60/40, IPCC) | Só CO₂ fóssil | 6,28% | 6,53% | 6,16% | depende de premissa |
+
+Só as duas primeiras linhas saem direto do EDGAR. Nas outras, a energia é estimada dividindo a calcinação pela fração que ela representa no setor, porque o EDGAR não separa o combustível do cimento do resto da indústria (código 1.A.2).
+
 ## As duas estimativas medem coisas diferentes
 
 - **2,75% (dissertação, 2024):** só o CO₂ da calcinação, dividido pelo total de **todos os gases** em CO₂eq. Sai direto do EDGAR: 1,465 / 53,21 Gt.

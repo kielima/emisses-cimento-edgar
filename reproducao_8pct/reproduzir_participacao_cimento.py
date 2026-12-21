@@ -10,13 +10,19 @@ Uso:
 Entradas (JRC, EDGAR 2025, CC BY 4.0, ver README.md desta pasta):
     EDGAR_AR5_GHG_1970_2024.xlsx  (todos os gases, GWP100 AR5, Gg CO2eq)
     IEA_EDGAR_CO2_1970_2024.xlsx  (só CO2 fóssil, Gg CO2)
-Saída: reproducao_8pct/participacao_cimento.csv
+Saídas: reproducao_8pct/participacao_cimento.csv (resumo por ano)
+        reproducao_8pct/tabela_cruzada.csv (numerador × denominador × premissa)
 """
 import sys
 from pathlib import Path
 import pandas as pd
 
-ANOS = [2015, 2016, 2024]
+ANOS = [2015, 2016, 2024]  # 2024 é o último ano das duas bases
+PREMISSAS = [  # fração da calcinação no total do setor (calcinação + energia dos fornos)
+    ('so_calcinacao', None, 'direto da base'),
+    ('calcinacao_mais_energia_LehnePreston_50pct', 0.5, 'depende de premissa (Lehne; Preston, 2018, p. 3)'),
+    ('calcinacao_mais_energia_IPCC_60_40', 0.6, 'depende de premissa (IPCC, cerca de 60% processo / 40% combustível)'),
+]
 CIMENTO = '2.A.1'          # IPCC 2006: Cement production (só a calcinação)
 INDUSTRIA_COMB = '1.A.2'   # combustão na indústria inteira (o EDGAR não separa o cimento)
 
@@ -53,6 +59,17 @@ def main(ar5, co2):
             'premissa_IPCC_60_40_pct_CO2': round(100 * calc_co2 / 0.6, 1),
             'combustao_industria_toda_1A2_CO2_Gt': round(ind_comb, 2),
         })
+    cruz = []
+    for l in linhas:
+        for nome, frac, origem in PREMISSAS:
+            num = l['cimento_2A1_CO2_Gt'] / (frac or 1)
+            for den_nome, den in (('todos_GEE_CO2eq_GWP100_AR5_sem_LULUCF', l['total_GHG_sem_LULUCF_Gt']),
+                                  ('so_CO2_fossil_sem_LULUCF', l['total_CO2_fossil_Gt'])):
+                cruz.append({'ano': l['ano'], 'numerador': nome, 'denominador': den_nome,
+                             'numerador_Gt': round(num, 3), 'denominador_Gt': den,
+                             'pct': round(100 * num / den, 2), 'origem': origem})
+    pd.DataFrame(cruz).to_csv(Path(__file__).with_name('tabela_cruzada.csv'), index=False)
+    print(pd.DataFrame(cruz).pivot_table(index=['numerador', 'denominador'], columns='ano', values='pct').to_string())
     out = pd.DataFrame(linhas)
     destino = Path(__file__).with_name('participacao_cimento.csv')
     out.to_csv(destino, index=False)
